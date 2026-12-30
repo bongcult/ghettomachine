@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10100f">
+<meta name="description" content="GhettoMachine is BongWare custom firmware by BongTech: a four-track groovebox for the M-VAVE FM-1, playable in the browser.">
+<link rel="canonical" href="https://ghettomachine.bongcult.com/guide/sounds/">
+<title>Synth sounds and acid · GhettoMachine User Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Sedgwick+Ave+Display&display=swap">
+<style>
+/* Layout: one reading column (phone first); each chapter opens with a band in the colour the firmware gives that part of
+   itself, ink on colour, the way the FM-1's own screen does it. */
+:root {
+  --bg: #F2F3F5;
+  --fg: #17181C;
+  --muted: #5B5F69;
+  --rule: #D8DAE0;
+  --panel: #E6E8EC;
+  --card: #FFFFFF;
+  --on: #16171B;                /* ink on the bright chapter colours, in both themes */
+  --c909: #FF7828; --c808: #46A0FF; --t2: #5AD282; --t3: #B97DFF; --t4: #F5CD3C;
+  --fx: #40C8DE; --mst: #FF6280; --rec: #EE4040; --cream: #E9E4D6; --ink: #2A2C33;
+  --display: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --logo: "Sedgwick Ave Display", "Marker Felt", "Chalkboard SE", cursive;   /* the wordmark, as on the boot screen */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111215; --fg: #E6E7EA; --muted: #9DA1AB; --rule: #2A2C33; --panel: #1B1D22; --card: #191B20; --ink: #3A3D46;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111215; --fg: #E6E7EA; --muted: #9DA1AB; --rule: #2A2C33; --panel: #1B1D22; --card: #191B20; --ink: #3A3D46;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 400 18px/1.62 var(--body);
+  -webkit-text-size-adjust: 100%;
+}
+.wrap {
+  max-width: 680px; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+  padding-block: 0 72px;
+}
+h1, h2, h3, .label { font-family: var(--display); text-wrap: balance; }
+h1 { font-size: 3.1rem; line-height: 0.95; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 2rem; line-height: 1; font-weight: 700; margin: 0; }
+h3 { font-size: 1.3rem; line-height: 1.15; font-weight: 700; margin: 1.8em 0 0.4em; }
+p { margin: 0.75em 0; }
+a { color: inherit; text-underline-offset: 3px; }
+code, .mono { font-family: var(--mono); font-size: 0.82em; }
+code { background: var(--panel); padding: 0.08em 0.35em; border-radius: 4px; }
+strong { font-weight: 600; }
+.label { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--c808); outline-offset: 2px; }
+
+/* the opening: a screen-like band */
+.hero { padding-block: 28px 8px; }
+.hero .screen {
+  background: var(--c909); color: var(--on); border-radius: 14px; padding: 18px 18px 16px;
+  display: grid; gap: 10px;
+}
+.hero .screen .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.hero .ver { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.hero h1 .in { display: block; font-size: 1.35rem; line-height: 1.1; letter-spacing: 0.02em; }
+/* the wordmark: as wide as the screen allows (GhettoMachine is about 5.8 em wide in it), at most 4.6rem */
+.hero h1 .logo { display: block; font-family: var(--logo); font-weight: 400; letter-spacing: 0; line-height: 1.05;
+  font-size: clamp(2.2rem, calc((100vw - 80px) / 6), 4.6rem); padding-top: 2px; }
+.hero .sub { font-family: var(--display); font-weight: 600; font-size: 1.15rem; line-height: 1.25; max-width: 30ch; }
+.specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.specs div { background: var(--on); color: #F1EFE8; border-radius: 8px; padding: 6px 8px 7px; min-width: 0; }
+.specs b { display: block; font-family: var(--display); font-size: 1.35rem; line-height: 1.1; font-weight: 700; }
+.specs span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #B9B6AE; }
+.lede { font-size: 1.12rem; color: var(--fg); }
+
+/* contents */
+nav.toc { margin: 22px 0 8px; border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.toc ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+nav.toc a { display: flex; gap: 10px; align-items: center; text-decoration: none; padding: 6px 0; font-weight: 500; }
+nav.toc i { width: 12px; height: 12px; border-radius: 3px; flex: none; background: var(--c); }
+
+/* chapters */
+section { margin-top: 44px; scroll-margin-top: 16px; }
+.band {
+  background: var(--c); color: var(--on); border-radius: 12px; padding: 14px 16px 13px;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+}
+.band .label { opacity: 0.75; }
+.band .tag { font-family: var(--display); font-weight: 700; font-size: 1rem; white-space: nowrap; }
+
+/* small diagram parts */
+.figure { margin: 18px 0; }
+.figure .cap { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+.flow { display: grid; gap: 0; }
+.stage {
+  display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 12px; align-items: stretch;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px;
+}
+.stage::before { content: ""; border-radius: 4px; background: var(--c, var(--ink)); }
+.stage b { font-family: var(--display); font-size: 1.12rem; font-weight: 700; display: block; line-height: 1.2; }
+.stage span { color: var(--muted); font-size: 0.92rem; line-height: 1.4; display: block; }
+.arrow { height: 16px; display: grid; place-items: center; color: var(--muted); font-size: 0.8rem; line-height: 1; }
+.arrow::before { content: ""; width: 2px; height: 100%; background: var(--rule); }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.box { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 13px; min-width: 0; }
+.box h4 { margin: 0 0 6px; font-family: var(--display); font-size: 1.15rem; font-weight: 700; }
+.box ul { margin: 0; padding-left: 1.05em; font-size: 0.92rem; line-height: 1.45; }
+.box li { margin: 3px 0; }
+section > ul { padding-left: 1.2em; line-height: 1.5; }
+section > ul li { margin: 6px 0; }
+.box .when { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); display: block; margin-bottom: 6px; }
+
+.note { border-left: 3px solid var(--rule); padding: 2px 0 2px 14px; color: var(--muted); font-size: 0.95rem; }
+
+/* the flash map: a megabyte, to scale */
+.flash { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; }
+.flash .bar { display: grid; border-radius: 8px; overflow: hidden; border: 1px solid var(--rule); }
+.flash .bar div { min-height: 3px; }
+.flash .legend { display: grid; align-content: start; gap: 7px; font-size: 0.9rem; line-height: 1.35; }
+.flash .legend div { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 9px; align-items: start; }
+.flash .legend i { width: 12px; height: 12px; border-radius: 3px; margin-top: 5px; }
+.flash .legend span { color: var(--muted); font-family: var(--mono); font-size: 0.75rem; display: block; }
+
+/* the screen's three parts */
+.dev { width: 100%; max-width: 300px; aspect-ratio: 1; border-radius: 12px; overflow: hidden; display: grid;
+  grid-template-rows: 44fr 132fr 64fr; border: 1px solid var(--rule); margin: 6px auto 0; font-family: var(--display); }
+.dev > div { padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dev .b1 { background: #16171B; color: var(--t2); font-weight: 700; font-size: 1.2rem; }
+.dev .b1 small { color: #E8E6DE; font-size: 0.8rem; font-weight: 600; }
+.dev .b2 { background: var(--t2); color: var(--on); font-weight: 600; flex-direction: column; justify-content: center; }
+.dev .b3 { background: var(--t2); gap: 5px; padding: 6px; }
+.dev .b3 span { flex: 1; min-width: 0; background: #16171B; color: #E8E6DE; border-radius: 6px; height: 100%; font-size: 0.7rem;
+  display: grid; place-items: center; font-weight: 600; }
+.curve { width: 100%; height: 60px; }
+
+/* the timeline */
+.time { display: grid; gap: 10px; margin-top: 12px; }
+.time div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; }
+.time b { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); font-weight: 500; padding-top: 4px; }
+
+dl.gloss { display: grid; gap: 12px; margin: 14px 0 0; }
+dl.gloss div { border-top: 1px solid var(--rule); padding-top: 10px; }
+dl.gloss dt { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+dl.gloss dd { margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+.table-wrap { overflow-x: auto; margin: 14px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 420px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--display); font-weight: 700; font-size: 0.95rem; }
+td.n { font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 0.8rem; white-space: nowrap; }
+
+footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+/* Play it: the emulator (the hosted page frames it here; elsewhere a link to it) */
+.cta { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em;
+  background: var(--t2); color: var(--on); text-decoration: none; border-radius: 999px; padding: 0.55em 1.3em; }
+.cta:hover { filter: brightness(1.06); }
+.emu-frame { width: min(1040px, calc(100vw - 24px)); margin: 14px 0 6px 50%; transform: translateX(-50%);
+  border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); background: var(--card); }
+.emu-frame iframe { display: block; width: 100%; border: 0; height: calc(min(1040px, calc(100vw - 24px)) * 0.64 + 150px); }
+@media (max-width: 700px) { .emu-frame iframe { height: 660px; } }
+
+@media (max-width: 420px) {
+  body { font-size: 17px; }
+  h1 { font-size: 2.6rem; }
+  h2 { font-size: 1.7rem; }
+  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/bongcult-frame/frame.css">
+<link rel="stylesheet" href="/bong-cult-shell.css">
+<link rel="stylesheet" href="/bongcult-frame/editorial/mast.css">
+<link rel="stylesheet" href="/bongcult-frame/editorial/reader.css?v=bongdrums-r1">
+<script src="/guide-toc.js" defer></script>
+</head>
+<body class="gm-bong-cult gm-guide-page" data-edition="sounds">
+<a class="bc-skip" href="#gm-main">Skip to content</a>
+<header class="gm-family">
+  <a class="gm-family-brand" href="https://bongcult.com/"><img src="/bong-cult-logo.svg" alt="Bong Cult home" width="866" height="320"></a>
+  <nav class="gm-family-links" aria-label="Bong Cult">
+    <a href="https://bongcult.com/">Journal</a>
+    <a href="https://tools.bongcult.com/">Audio Tools</a>
+    <a href="https://bongcult.com/guestbook/">Guestbook</a>
+    <a href="https://bongcult.com/about/">About</a>
+  </nav>
+</header>
+<div class="gm-project"><p>BongWare · BongTech</p><nav aria-label="GhettoMachine"><a href="/">Home</a><a href="/guide/">User Guide</a><a href="/emu/">Play in browser</a><a href="/technical/">How it works</a><a href="/bongdrums/">BongDrums</a><a href="/bongsynth/">BongSynth</a></nav></div>
+<div class="gm-page-shell">
+<aside class="bc-sidebar"><div class="gm-nav-stack"><div class="gm-toc-desktop"><p class="gm-toc-title">Table of contents</p><nav class="gm-toc" aria-label="Guide table of contents"><ul class="gm-toc-parts"><li><span class="gm-toc-part">Getting started</span><ol class="gm-toc-chapters"><li><a class="gm-toc-chapter" href="/guide/"><span class="gm-chapter-number" aria-hidden="true">01</span><span>Quick start</span></a></li></ol></li><li><span class="gm-toc-part">Making a track</span><ol class="gm-toc-chapters"><li><a class="gm-toc-chapter" href="/guide/beats/"><span class="gm-chapter-number" aria-hidden="true">02</span><span>Drums &amp; steps</span></a></li><li><a class="gm-toc-chapter" href="/guide/sounds/" aria-current="page"><span class="gm-chapter-number" aria-hidden="true">03</span><span>Sounds &amp; acid</span></a><ul class="gm-toc-topics"><li><a href="#choose-a-mode" data-guide-topic>Choose MONO or POLY</a></li><li><a href="#track-inserts" data-guide-topic>Use the shared effects</a></li><li><a href="#edit-pages" data-guide-topic>Find each sound parameter</a></li><li><a href="#sound-recipes" data-guide-topic>Hear what the advanced controls do</a></li><li><a href="#modulation" data-guide-topic>LFOs, the matrix and macros</a></li><li><a href="#chords-and-arp" data-guide-topic>Chords and arpeggios</a></li><li><a href="#preset-banks" data-guide-topic>Jump between synth banks</a></li><li><a href="#user-presets" data-guide-topic>Keep a sound without changing your project template</a></li></ul></li><li><a class="gm-toc-chapter" href="/guide/modulation/"><span class="gm-chapter-number" aria-hidden="true">04</span><span>Modulation</span></a></li><li><a class="gm-toc-chapter" href="/guide/recording/"><span class="gm-chapter-number" aria-hidden="true">05</span><span>Recording</span></a></li></ol></li><li><span class="gm-toc-part">Finishing &amp; performing</span><ol class="gm-toc-chapters"><li><a class="gm-toc-chapter" href="/guide/performance/"><span class="gm-chapter-number" aria-hidden="true">06</span><span>Live &amp; song</span></a></li><li><a class="gm-toc-chapter" href="/guide/mixer/"><span class="gm-chapter-number" aria-hidden="true">07</span><span>Mixer &amp; FX</span></a></li></ol></li><li><span class="gm-toc-part">Reference</span><ol class="gm-toc-chapters"><li><a class="gm-toc-chapter" href="/guide/setup/"><span class="gm-chapter-number" aria-hidden="true">08</span><span>Save &amp; install</span></a></li><li><a class="gm-toc-chapter" href="/guide/reference/"><span class="gm-chapter-number" aria-hidden="true">09</span><span>Every control</span></a></li></ol></li></ul></nav></div><details class="gm-toc-mobile"><summary aria-label="Table of contents">Contents<span>Sounds &amp; acid</span></summary><div class="gm-toc-mobile-panel"><nav class="gm-toc" aria-label="Guide table of contents (mobile)"><ul class="gm-toc-parts"><li><span class="gm-toc-part">Getting started</span><ol class="gm-toc-chapters"><li><a class="gm-toc-chapter" href="/guide/"><span class="gm-chapter-number" aria-hidden="true">01</span><span>Quick start</span></a></li></ol></li><li><span class="gm-toc-part">Making a track</span><ol class="gm-toc-chapters"><li><a class="gm-toc-chapter" href="/guide/beats/"><span class="gm-chapter-number" aria-hidden="true">02</span><span>Drums &amp; steps</span></a></li><li><a class="gm-toc-chapter" href="/guide/sounds/" aria-current="page"><span class="gm-chapter-number" aria-hidden="true">03</span><span>Sounds &amp; acid</span></a><ul class="gm-toc-topics"><li><a href="#choose-a-mode" data-guide-topic>Choose MONO or POLY</a></li><li><a href="#track-inserts" data-guide-topic>Use the shared effects</a></li><li><a href="#edit-pages" data-guide-topic>Find each sound parameter</a></li><li><a href="#sound-recipes" data-guide-topic>Hear what the advanced controls do</a></li><li><a href="#modulation" data-guide-topic>LFOs, the matrix and macros</a></li><li><a href="#chords-and-arp" data-guide-topic>Chords and arpeggios</a></li><li><a href="#preset-banks" data-guide-topic>Jump between synth banks</a></li><li><a href="#user-presets" data-guide-topic>Keep a sound without changing your project template</a></li></ul></li><li><a class="gm-toc-chapter" href="/guide/modulation/"><span class="gm-chapter-number" aria-hidden="true">04</span><span>Modulation</span></a></li><li><a class="gm-toc-chapter" href="/guide/recording/"><span class="gm-chapter-number" aria-hidden="true">05</span><span>Recording</span></a></li></ol></li><li><span class="gm-toc-part">Finishing &amp; performing</span><ol class="gm-toc-chapters"><li><a class="gm-toc-chapter" href="/guide/performance/"><span class="gm-chapter-number" aria-hidden="true">06</span><span>Live &amp; song</span></a></li><li><a class="gm-toc-chapter" href="/guide/mixer/"><span class="gm-chapter-number" aria-hidden="true">07</span><span>Mixer &amp; FX</span></a></li></ol></li><li><span class="gm-toc-part">Reference</span><ol class="gm-toc-chapters"><li><a class="gm-toc-chapter" href="/guide/setup/"><span class="gm-chapter-number" aria-hidden="true">08</span><span>Save &amp; install</span></a></li><li><a class="gm-toc-chapter" href="/guide/reference/"><span class="gm-chapter-number" aria-hidden="true">09</span><span>Every control</span></a></li></ol></li></ul></nav></div></details></div></aside>
+<main class="wrap" id="gm-main" tabindex="-1">
+<article class="gm-guide"><header class="gm-chapter-head"><div class="gm-title-copy"><p class="gm-crumb">User Guide · 3 of 9</p><h1>Synth sounds and acid</h1></div><figure class="gm-plate"><img alt="Rows of sounding wooden rods" src="/bongcult-frame/editorial/sounds-instrument.webp" decoding="async"><figcaption><a href="https://raw.githubusercontent.com/GITenberg/Sound_54969/094a18734ce33182e20f2d2c22e8459f05022fff/54969-h/images/i_205.jpg">John Tyndall, <i>Sound</i> (1902)</a></figcaption></figure></header>
+<p class="gm-guide-lead">T2, T3 and T4 each have their own sound. Start with a preset, make one change you can hear, then save it into a user slot when it earns a place in another pattern.</p>
+
+<h2 id="choose-a-mode" tabindex="-1">Choose MONO or POLY</h2>
+<p>Turn ALGORITHM to an instrument track. In <strong>EDIT → VOICE</strong>, <strong>TYPE</strong> chooses the engine. <strong>LEVEL</strong> sets the sound's level before the mixer. <strong>PRESETS</strong> selects a whole sound, not merely a waveform.</p>
+<div class="table-wrap gm-guide-table" tabindex="0" role="region" aria-label="Voice modes and what you can play"><table>
+<caption>Voice modes and what you can play</caption>
+<thead><tr><th scope="col">Mode</th><th scope="col">Use it for</th><th scope="col">Important controls</th></tr></thead>
+<tbody>
+<tr><th scope="row">MONO</th><td>Bass, leads and single-note lines.</td><td>UNISON 1–4 stacks voices per note. GLIDE controls transition time. With held keys, releasing the newest note returns to an older one that is still held.</td></tr>
+<tr><th scope="row">POLY</th><td>Chords, pads and overlapping tails.</td><td>Up to eight voices per track, within a 16-voice pool shared by the instrument tracks. Release and unison can use up that pool quickly.</td></tr>
+</tbody></table></div>
+<p><strong>Voice priority:</strong> when a dense mix runs out of voices, MONO leads and basses have priority over POLY voices. The CPU guard drops poly tails and notes before shedding an active mono line. An idle MONO track does not set aside a voice: the other tracks can use the available pool until it plays.</p>
+<p><strong>LEGATO</strong> on EDIT → MORE: OFF starts the envelopes for each note; ON keeps tied envelopes and allows GLIDE; SLIDE glides only tied notes. On an acid part, the generator's explicit slide marks can glide without a new attack regardless of the LEGATO setting.</p>
+
+<h2 id="track-inserts" tabindex="-1">Use the shared effects</h2>
+<p>This build has no dedicated synth insert or Color bus. Use the waveshaper to change the voice itself and send the track to the shared <a href="/guide/mixer/#send-effects">BongVerb and BongDelay</a> for space or throws.</p>
+
+<h2 id="edit-pages" tabindex="-1">Find each sound parameter</h2>
+<p>Press EDIT repeatedly, or use SELECT while on its pages. The four cards on screen correspond to K1–K4.</p>
+<div class="table-wrap gm-guide-table" tabindex="0" role="region" aria-label="Synth EDIT pages"><table>
+<caption>Synth EDIT pages</caption>
+<thead><tr><th scope="col">Page</th><th scope="col">K1</th><th scope="col">K2</th><th scope="col">K3</th><th scope="col">K4</th></tr></thead>
+<tbody>
+<tr><th scope="row">VOICE</th><td>TYPE</td><td>LEVEL</td><td>VOICES / UNISON where applicable</td><td>GLIDE where applicable</td></tr>
+<tr><th scope="row">OSC</th><td>WAVE</td><td>DETUNE</td><td>MIX</td><td>OSC 2 INTERVAL, ±24 semitones</td></tr>
+<tr><th scope="row">TONE</th><td>SUB</td><td>NOISE</td><td>PWM</td><td>DRIVE</td></tr>
+<tr><th scope="row">FILTER</th><td>CUTOFF</td><td>RESO</td><td>ENV AMT</td><td>Low-, band- or high-pass</td></tr>
+<tr><th scope="row">MORE</th><td>KEYTRACK</td><td>VELOCITY</td><td>SPREAD</td><td>LEGATO</td></tr>
+<tr><th scope="row">OSC 2</th><td>WAVE 2</td><td>FM</td><td>RING</td><td>DRIFT</td></tr>
+<tr><th scope="row">SHAPER</th><td>Type: FOLD / CLIP / RECTIFY / CRUSH</td><td>AMOUNT</td><td>BIAS</td><td>PRE FLT / POST FLT</td></tr>
+<tr><th scope="row">MACRO</th><td>MACRO 1</td><td>MACRO 2</td><td>MACRO 3</td><td>MACRO 4</td></tr>
+</tbody></table></div>
+<p><strong>ENV</strong> opens ADSR for the amp; then the filter; then MOD ENV. The filter envelope is audible when FILTER → ENV AMT is away from zero. The third envelope has no job until you route it in the matrix.</p>
+
+<h2 id="sound-recipes" tabindex="-1">Hear what the advanced controls do</h2>
+<ol>
+<li><strong>Subtractive bass.</strong> Pick MONO and a saw or square. Lower CUTOFF, use moderate RESO, and set a positive filter ENV AMT. Shorten filter decay to get a quick edge without keeping the top end bright for the full note. Set a little SUB, then compare at matched level.</li>
+<li><strong>FM bell.</strong> Pick sine for both oscillators. Turn OSC MIX to zero so only OSC 1 is directly audible. Bring up OSC 2 → FM and try INTERVAL +12 (2:1) or +19 (about 3:1). For a bell that softens after the strike, route a short-decay MOD ENV to FM. For a ready-made version to compare, load FM BELL.</li>
+<li><strong>Shaped lead.</strong> Try FOLD on a simple waveform and raise AMOUNT slowly. PRE FLT lets a low-pass filter tame the harmonics afterward; POST FLT puts them back on the filtered sound. BIAS changes the symmetry. CLIP squares peaks, RECT flips the lower half of the wave, and CRUSH reduces resolution and holds samples.</li>
+<li><strong>Slow pad.</strong> Start with a POLY preset, lengthen the amp attack and release a little, and add a small amount of DRIFT. For a vibrato that emerges after the note, route LFO 2 to PITCH at a small amount and increase FADE IN. If chords start losing voices, shorten release before adding more motion.</li>
+</ol>
+<p>FM phase-modulates OSC 1 with OSC 2. RING moves toward multiplying the two waveforms. Both can get bright quickly. WAVE 2, FM and RING apply when OSC 1 is saw through PWM; SYNC and SUB use their own pairs.</p>
+
+<h2 id="modulation" tabindex="-1">LFOs, the matrix and macros</h2>
+<div class="table-wrap gm-guide-table" tabindex="0" role="region" aria-label="Which modulation page to open"><table>
+<caption>Which modulation page to open</caption>
+<thead><tr><th scope="col">Section</th><th scope="col">What it controls</th><th scope="col">When to use it</th></tr></thead>
+<tbody>
+<tr><th scope="row">LFO page 1</th><td>SHAPE, RATE, DEPTH, DEST.</td><td>One LFO per track. On DRUMS, select a pad and pick one of its parameters as DEST. Sample-and-hold on closed-hat decay is a useful starting point.</td></tr>
+<tr><th scope="row">LFO page 2</th><td>SYNC, RETRIG, FADE IN, PHASE.</td><td>Tempo sync is available from 4 bars to 1/32. RETRIG can run FREE or restart at NOTE or BAR.</td></tr>
+<tr><th scope="row">LFO page 3 on T2–T4</th><td>LFO 2 SHAPE, RATE, FADE IN, RESTART.</td><td>Each note has its own LFO. Choose EACH NOTE or FREE for a rate in Hz, or NOTE SYNC or FREE SYNC to pick a tempo division. See <a href="/guide/modulation/#lfo2">LFO 2</a>.</td></tr>
+<tr><th scope="row">LFO page 4 on T2–T4</th><td>Six MATRIX slots: slot, source, destination, signed amount.</td><td>Route envelopes, velocity, note pitch, random or macros. An amount of zero is no modulation.</td></tr>
+</tbody></table></div>
+<p>In MATRIX, K1 picks the slot. Set SOURCE, DEST and AMOUNT (−64 to +63). Destinations include PITCH, OSC 2, DETUNE, CUTOFF, RESO, PWM, MIX, SUB, NOISE, DRIVE, FM, RING, SHAPER, BIAS, LEVEL, PAN and LFO 2 RATE. Use two slots from MACRO 1, one to CUTOFF and one to SHAPER, then move EDIT → MACRO's first knob. You can lock or record macro moves and matrix amounts, but not LFO 1 or arp settings. The matrix cannot modulate another slot's amount. <a href="/guide/modulation/">Modulation in depth</a> has every source and destination with its range, how far each moves, and recipes.</p>
+
+<h2 id="chords-and-arp" tabindex="-1">Chords and arpeggios</h2>
+<p><strong>ARP</strong> page 1 sets the order, timing division, octave span and gate. Page 2 has LATCH plus <strong>K2 CHORD</strong> and <strong>K3 INVERT</strong>. Try MIN on a POLY sound and play one key, then try 1ST inversion before recording. Available chord shapes include MAJ, MIN, dominant 7, MAJ7, MIN7, SUS2, SUS4, DIM, AUG, fifth and octave, plus four-note MIN9, MAJ9, 7#9 and 7SUS4 shapes. Chords record as up to four notes per step. The built-in keys expand to chords; external MIDI notes arrive as played. The arp can play held or sequenced chords, but does not write the resulting arpeggio back into the steps.</p>
+
+<h2 id="preset-banks" tabindex="-1">Jump between synth banks</h2>
+<p>On T2–T4, hold <strong>SEL</strong> and turn <strong>PRESETS</strong> to jump to a bank. Release SEL and turn PRESETS alone to audition individual sounds. The screen names the chosen bank and its first patch. The order is Original, User Sounds (only if a slot is used), Motor City, After Hours, Machine Funk, Warehouse and Dub / Broken.</p>
+<p>Motor City adds 21 patches, and the four other banks add 21 each. Some new patches recall light <a href="/guide/mixer/#track-color">Color</a> on the selected track. Clean patches bypass it without deleting existing module settings. Original, Motor City and User patches do not change the track’s current Color. Saving a user sound saves the synth patch, not its Color settings.</p>
+
+<h2 id="user-presets" tabindex="-1">Keep a sound without changing your project template</h2>
+<p>PRESETS retains the 24 original factory sounds and USER 1–16, followed by the five factory expansion banks. For drum presets, see <a href="/guide/beats/#mixed-drum-models">Drums &amp; steps</a>. A star after the preset name means it's been edited. To save, hold <strong>SAVE</strong>, turn <strong>PRESETS</strong> to select a slot, check whether it says EMPTY or REPLACE, and release SAVE. Stop the transport first: while playing it says STOP FIRST. This immediately writes the user sound or entire kit separately from the project. Tap SAVE separately to keep the current project. <a href="/guide/setup/#what-is-saved">Learn how presets and project saves differ</a>.</p><nav class="gm-guide-pager" aria-label="Adjacent chapters"><a rel="prev" href="/guide/beats/">← Drums &amp; steps</a><a rel="next" href="/guide/modulation/">Modulation →</a></nav></article>
+</main>
+</div>
+<div class="gm-colophon" aria-hidden="true"></div>
+</body>
+</html>

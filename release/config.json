@@ -1,0 +1,270 @@
+{
+  "asset_paths": [
+    "_headers",
+    "bong-cult-logo.svg",
+    "bong-cult-shell.css",
+    "bongcult-frame/editorial/OFL-barlow.txt",
+    "bongcult-frame/editorial/beats-field.webp",
+    "bongcult-frame/editorial/beats-frame.webp",
+    "bongcult-frame/editorial/beats-instrument.webp",
+    "bongcult-frame/editorial/directory-small.png",
+    "bongcult-frame/editorial/display.woff2",
+    "bongcult-frame/editorial/guestbook-small.png",
+    "bongcult-frame/editorial/harbour-field.webp",
+    "bongcult-frame/editorial/journal-small.png",
+    "bongcult-frame/editorial/mast.css",
+    "bongcult-frame/editorial/mixer-field.webp",
+    "bongcult-frame/editorial/mixer-frame.webp",
+    "bongcult-frame/editorial/mixer-instrument.webp",
+    "bongcult-frame/editorial/modulation-field.webp",
+    "bongcult-frame/editorial/modulation-frame.webp",
+    "bongcult-frame/editorial/modulation-instrument.webp",
+    "bongcult-frame/editorial/performance-field.webp",
+    "bongcult-frame/editorial/performance-frame.webp",
+    "bongcult-frame/editorial/performance-instrument.webp",
+    "bongcult-frame/editorial/quick-field.webp",
+    "bongcult-frame/editorial/quick-frame.webp",
+    "bongcult-frame/editorial/quick-instrument.webp",
+    "bongcult-frame/editorial/reader.css",
+    "bongcult-frame/editorial/recording-field.webp",
+    "bongcult-frame/editorial/recording-frame.webp",
+    "bongcult-frame/editorial/recording-instrument.webp",
+    "bongcult-frame/editorial/reference-field.webp",
+    "bongcult-frame/editorial/reference-frame.webp",
+    "bongcult-frame/editorial/reference-instrument.webp",
+    "bongcult-frame/editorial/setup-field.webp",
+    "bongcult-frame/editorial/setup-frame.webp",
+    "bongcult-frame/editorial/setup-instrument.webp",
+    "bongcult-frame/editorial/sounds-field.webp",
+    "bongcult-frame/editorial/sounds-frame.webp",
+    "bongcult-frame/editorial/sounds-instrument.webp",
+    "bongcult-frame/editorial/technical-field.webp",
+    "bongcult-frame/editorial/technical-frame.webp",
+    "bongcult-frame/editorial/technical-instrument.webp",
+    "bongcult-frame/frame.css",
+    "bongcult-frame/trim-interlace.webp",
+    "bongcult-frame/trim-rosette.webp",
+    "bongcult-frame/windchest/four-registers-540.webp",
+    "bongcult-frame/windchest/four-registers.webp",
+    "bongcult-frame/windchest/keys-small.png",
+    "bongcult-frame/windchest/keys.png",
+    "bongcult-frame/windchest/manual-small.png",
+    "bongcult-frame/windchest/manual.png",
+    "bongcult-frame/windchest/tracks-small.png",
+    "bongcult-frame/windchest/tracks.png",
+    "bongcult-frame/windchest/windchest-frame.png",
+    "chapter-redirect.js",
+    "_redirects",
+    "bongdrums/bongdrums.css",
+    "bongdrums/field.webp",
+    "bongdrums/index.html",
+    "bongdrums/instrument.webp",
+    "bongdrums/print-sources.json",
+    "bongdrums/trim.webp",
+    "bongsynth/index.html",
+    "bongsynth/instrument.webp",
+    "drumengine/index.html",
+    "dungeon-bbs-tokens.css",
+    "emu/app.js",
+    "emu/app.wasm",
+    "emu/app_worklet.js",
+    "emu/index.html",
+    "emu/parts/midi.js",
+    "emu/parts/midi_worklet.js",
+    "emu/parts/parts.js",
+    "emu/parts/parts_worklet.js",
+    "emu/parts/port.js",
+    "emu/parts/port_client.js",
+    "emu/parts/resample_worklet.js",
+    "emu/worklet.js",
+    "favicon.svg",
+    "guide-toc.js",
+    "guide/beats/index.html",
+    "guide/index.html",
+    "guide/mixer/index.html",
+    "guide/modulation/index.html",
+    "guide/performance/index.html",
+    "guide/recording/index.html",
+    "guide/reference/index.html",
+    "guide/setup/index.html",
+    "guide/sounds/index.html",
+    "index.html",
+    "technical/index.html"
+  ],
+  "claims": [
+    {
+      "literal": "<span class=\"ver\">DEV PREVIEW</span>",
+      "path": "index.html"
+    },
+    {
+      "literal": "<a class=\"gm-button gm-primary\" href=\"/guide/\">Open the User Guide</a>",
+      "path": "index.html"
+    },
+    {
+      "literal": "Hold REC and press GLO.",
+      "path": "guide/recording/index.html"
+    },
+    {
+      "literal": "<button type=\"button\" id=\"go\">Switch on</button>",
+      "path": "emu/index.html"
+    },
+    {
+      "literal": "Then press PLAY / STOP to hear the demo groove.",
+      "path": "emu/index.html"
+    },
+    {
+      "literal": "Switching on starts audio processing; it is not the transport.",
+      "path": "guide/setup/index.html"
+    },
+    {
+      "literal": "<span class=\"ver\">V0.5</span>",
+      "path": "technical/index.html"
+    },
+    {
+      "literal": "This is an FM-1 hardware feature, not an export button in the browser groovebox.",
+      "path": "guide/recording/index.html"
+    },
+    {
+      "literal": "BongDrums, three original BongSynth tracks, and a 128-step sequencer.",
+      "path": "index.html"
+    },
+    {
+      "literal": "Browser project saves don't survive a reload.",
+      "path": "guide/index.html"
+    },
+    {
+      "literal": "This build has no dedicated synth insert or Color bus.",
+      "path": "guide/sounds/index.html"
+    },
+    {
+      "literal": "reads project formats 4, 5, and 7\u201314, and saves format 14. It does not read formats 1\u20133 or the private format 6.",
+      "path": "guide/setup/index.html"
+    },
+    {
+      "literal": "Historical tour (0.5).",
+      "path": "technical/index.html"
+    },
+    {
+      "literal": "BongWare \u00b7 BongTech",
+      "path": "index.html"
+    },
+    {
+      "literal": "GhettoMachine is BongWare custom firmware engineered by BongTech, part of",
+      "path": "index.html"
+    },
+    {
+      "literal": "<title>GhettoMachine in the browser \u00b7 BongSoft</title>",
+      "path": "emu/index.html"
+    },
+    {
+      "literal": "<strong>K1 VELOCITY</strong>",
+      "path": "guide/beats/index.html"
+    },
+    {
+      "literal": "Motor City, After Hours, Machine Funk, Warehouse and Dub / Broken.",
+      "path": "guide/sounds/index.html"
+    },
+    {
+      "literal": "before shared sends and the selected track\u2019s USB stem",
+      "path": "guide/mixer/index.html"
+    },
+    {
+      "literal": "This update is for the browser groovebox only. It does not flash an FM-1 or provide a firmware download.",
+      "path": "guide/setup/index.html"
+    },
+    {
+      "literal": "Browser timings don't predict FM-1 load.",
+      "path": "guide/setup/index.html"
+    },
+    {
+      "path": "guide/beats/index.html",
+      "literal": "<strong>FIRST PASS</strong>"
+    },
+    {
+      "path": "guide/beats/index.html",
+      "literal": "<strong>K1 TRANSPOSE</strong>"
+    },
+    {
+      "path": "guide/performance/index.html",
+      "literal": "<strong>Program Change 0\u201315 on MIDI channel 16</strong>"
+    },
+    {
+      "path": "guide/sounds/index.html",
+      "literal": "An idle MONO track does not set aside a voice:"
+    },
+    {
+      "path": "guide/setup/index.html",
+      "literal": "The matching firmware build, <code>6DD39B3E</code>, was checked on one physical FM-1."
+    }
+  ],
+  "manifest_path": "release.json",
+  "project": "GhettoMachine",
+  "required_routes": [
+    "/",
+    "/guide/",
+    "/guide/recording/",
+    "/guide/setup/",
+    "/emu/",
+    "/technical/",
+    "/guide/sounds/",
+    "/drumengine/",
+    "/bongdrums/",
+    "/bongsynth/"
+  ],
+  "schema": 1,
+  "site": "https://ghettomachine.bongcult.com",
+  "source": {
+    "emscripten": "4.0.11+d3432e7a2a6585331c94b041973fb16c9f332ce4",
+    "emulator_build_commit": "38983f9527c8d94d4cb941f31310c4ea9369bdd4",
+    "feature_source": "38983f9527c8d94d4cb941f31310c4ea9369bdd4",
+    "felucca_bsp": "2a5af3dfc8bccb92e37d48a3e7e0bf9a5827e51f",
+    "fm1_base": "7337375c15e9db26f23b0c68a1db61429add2f48",
+    "provenance": "Browser build of the exact runtime tree at 38983f9 and the pinned fm1-base and Felucca BSP. Original BongDrums bus, BongSynth and BongMaster stages, mono voice priority, next-bar MIDI pattern launch, per-step pass conditions, loop rotation and signed synth transpose.",
+    "remote_main_predecessor": "f872c04fdadaa5e509420902cf4fc3b7583959b8",
+    "runtime_tree": "29dbef2df8788a49562890e165b2d81fa1174061"
+  },
+  "targets": {
+    "device": {
+      "status": "not-distributed",
+      "downloads": [],
+      "hardware_tested": false,
+      "tested_for_this_release": false,
+      "flashed": false,
+      "build_status": "not-built-for-this-browser-release",
+      "private_validation": {
+        "firmware_id": "6DD39B3E",
+        "package_sha256": "9debca490fe720ddc2b5b47deedd50f81ed5b8a025c91344eacebf188fdc261c",
+        "source_runtime_commit": "38983f9527c8d94d4cb941f31310c4ea9369bdd4",
+        "result": "Installed and boot-checked on one physical FM-1; 11% idle CPU, no late blocks or watchdog crash during the check; no project save. No public package or exhaustive stage benchmark."
+      }
+    },
+    "web": {
+      "deployment": "GitHub main via existing Cloudflare Worker Builds",
+      "emulator_identity": "GHETTOMACHINE DEV",
+      "landing_label": "DEV PREVIEW",
+      "manual_versions": [
+        "development-preview"
+      ],
+      "status": "browser-preview",
+      "technical_tour_version": "0.5 (historical)",
+      "project_persistence": "session-only; browser reload does not reopen a project"
+    }
+  },
+  "theme": {
+    "commit": "ac8decf93dd011966de00a151d1ff654c7f801bc",
+    "consumer": "bong-cult-shell.css",
+    "logo_path": "bong-cult-logo.svg",
+    "logo_sha256": "1f41ff7770b55d1a465a3ece6d23b970bf0e6b049e41559f5f9ed4a87b9a2224",
+    "tokens_path": "dungeon-bbs-tokens.css",
+    "tokens_sha256": "45aa96236241aceb26c8a824f558e570a84fed17f73e8bf39a62b8038bb97cf2"
+  },
+  "version": "development-preview",
+  "wasm": [
+    {
+      "identity": "GHETTOMACHINE DEV",
+      "path": "emu/app.wasm",
+      "platform": "browser",
+      "sha256": "2acf42d0fb34b086ad9210a88ddb42ef8a63d352c0561396011834168743306e"
+    }
+  ]
+}

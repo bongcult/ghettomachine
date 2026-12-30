@@ -1,0 +1,61 @@
+# No Color in a track (the unified engine): a released v5 project loads its retired 606 kit on the 808, its saved T2
+# insert and every track's Color settings kept as compatibility data and never applied; FX on the drum track goes
+# through the four FX pages (BongVerb, BongDelay, MODE, FILTER) and home, never to a Color page.
+#   tools/build.py ../../app --host, then  app/build/host/ghettomachine_host app/tests/color.txt OUTDIR
+expect demode_0 1                 # (the stock 808 / 909: the DrumEngine has its own suites)
+flash_load app/tests/fixtures/proj_v5.img
+reboot
+wait 600
+expect projfmt 5
+expect trk 1
+expect kit 1
+expect pot7_0 64
+expect insert2 2
+expect insert2_0 38
+expect insert2_1 88
+expect insert2_2 64
+expect insert2_3 110
+expect color1_5 0
+expect color2_5 0
+expect color3_5 0
+expect color4_5 0
+# the FX pages, then home
+tap FX
+wait 30
+expect page 10
+expect fxpage 0
+turn SELECT 1 0   # (0.5: SELECT turns an editor's pages; was 'tap FX')
+wait 80
+wait 30
+expect fxpage 1
+turn SELECT 1 0   # (0.5: SELECT turns an editor's pages; was 'tap FX')
+wait 80
+wait 30
+expect fxpage 2
+turn SELECT 1 0   # (0.5: SELECT turns an editor's pages; was 'tap FX')
+wait 80
+wait 30
+expect fxpage 3
+turn SELECT -40 0   # (0.5: the editor's first page again, as the old 'tap FX' left it)
+wait 20
+press FX   # (0.5: pressed again: back where it was opened from)
+wait 36
+release FX
+wait 20
+wait 30
+expect page 0
+# a drum hit sounds on its stem the same whatever the project's Color says (nothing processes it)
+midi 99 26 7F
+wait 30
+expect stem1 >-600
+# saved and loaded again: format 9, the compatibility data as it was
+tap SAVE
+wait 400
+expect projfmt 14
+expect dirty 0
+reboot
+wait 600
+expect projfmt 14
+expect insert2 2
+expect insert2_0 38
+expect color1_5 0

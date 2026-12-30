@@ -1,0 +1,80 @@
+# Old formats retain their stored instrument insert data. SEL+FX and FX on
+# T2-T4 reach only the four shared FX pages, then return to the playing keys.
+expect oldpick1 1   # (0.5: ALGORITHM keeps the page across tracks; this suite was written when it went to the track's own)
+expect demode_0 1                 # (the stock 808 / 909: the DrumEngine has its own suites)
+flash_load app/tests/fixtures/proj_v4.img
+reboot
+wait 600
+expect projfmt 4
+expect insert2 0
+expect insert3 0
+expect insert4 0
+expect kit 1
+expect pot7_0 64
+
+flash_load app/tests/fixtures/proj_v5.img
+reboot
+wait 600
+expect projfmt 5
+expect insert2 2
+turn ALGO 1
+wait 30
+expect trk 2
+press SEL
+wait 30
+tap FX
+release SEL
+wait 30
+expect page 10
+turn SELECT 1 0   # (0.5: SELECT turns an editor's pages; was 'tap FX')
+wait 80
+wait 30
+expect page 10
+turn SELECT 1 0   # (0.5: SELECT turns an editor's pages; was 'tap FX')
+wait 80
+wait 30
+expect page 10
+turn SELECT 1 0   # (0.5: SELECT turns an editor's pages; was 'tap FX')
+wait 80
+wait 30
+expect page 10
+turn SELECT -40 0   # (0.5: the editor's first page again, as the old 'tap FX' left it)
+wait 20
+press FX   # (0.5: pressed again: back where it was opened from)
+wait 36
+release FX
+wait 20
+wait 30
+expect page 5
+expect insert2 2
+expect stemreset 1
+midi 91 3C 7F
+wait 60
+expect stem2 >-500
+expect stem3 -1200
+tap HOME
+wait 30
+key 3 down
+wait 30
+key 3 up
+wait 30
+expect tmute 2
+expect stemreset 1
+wait 40
+expect stem2 -1200
+key 3 down
+wait 30
+key 3 up
+wait 30
+expect tmute 0
+wait 40
+expect stem2 -1200
+midi 81 3C 00
+tap SAVE
+wait 400
+expect projfmt 14
+reboot
+wait 600
+expect insert2 2
+expect kit 1
+expect pot7_0 64

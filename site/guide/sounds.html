@@ -1,0 +1,64 @@
+<p class="gm-guide-lead">T2, T3 and T4 each have their own sound. Start with a preset, make one change you can hear, then save it into a user slot when it earns a place in another pattern.</p>
+
+<h2 id="choose-a-mode">Choose MONO or POLY</h2>
+<p>Turn ALGORITHM to an instrument track. In <strong>EDIT → VOICE</strong>, <strong>TYPE</strong> chooses the engine. <strong>LEVEL</strong> sets the sound's level before the mixer. <strong>PRESETS</strong> selects a whole sound, not merely a waveform.</p>
+<table>
+<caption>Voice modes and what you can play</caption>
+<thead><tr><th scope="col">Mode</th><th scope="col">Use it for</th><th scope="col">Important controls</th></tr></thead>
+<tbody>
+<tr><th scope="row">MONO</th><td>Bass, leads and single-note lines.</td><td>UNISON 1–4 stacks voices per note. GLIDE controls transition time. With held keys, releasing the newest note returns to an older one that is still held.</td></tr>
+<tr><th scope="row">POLY</th><td>Chords, pads and overlapping tails.</td><td>Up to eight voices per track, within a 16-voice pool shared by the instrument tracks. Release and unison can use up that pool quickly.</td></tr>
+</tbody></table>
+<p><strong>Voice priority:</strong> when a dense mix runs out of voices, MONO leads and basses have priority over POLY voices. The CPU guard drops poly tails and notes before shedding an active mono line. An idle MONO track does not set aside a voice: the other tracks can use the available pool until it plays.</p>
+<p><strong>LEGATO</strong> on EDIT → MORE: OFF starts the envelopes for each note; ON keeps tied envelopes and allows GLIDE; SLIDE glides only tied notes. On an acid part, the generator's explicit slide marks can glide without a new attack regardless of the LEGATO setting.</p>
+
+<h2 id="track-inserts">Use the shared effects</h2>
+<p>This build has no dedicated synth insert or Color bus. Use the waveshaper to change the voice itself and send the track to the shared <a href="/guide/mixer/#send-effects">BongVerb and BongDelay</a> for space or throws.</p>
+
+<h2 id="edit-pages">Find each sound parameter</h2>
+<p>Press EDIT repeatedly, or use SELECT while on its pages. The four cards on screen correspond to K1–K4.</p>
+<table>
+<caption>Synth EDIT pages</caption>
+<thead><tr><th scope="col">Page</th><th scope="col">K1</th><th scope="col">K2</th><th scope="col">K3</th><th scope="col">K4</th></tr></thead>
+<tbody>
+<tr><th scope="row">VOICE</th><td>TYPE</td><td>LEVEL</td><td>VOICES / UNISON where applicable</td><td>GLIDE where applicable</td></tr>
+<tr><th scope="row">OSC</th><td>WAVE</td><td>DETUNE</td><td>MIX</td><td>OSC 2 INTERVAL, ±24 semitones</td></tr>
+<tr><th scope="row">TONE</th><td>SUB</td><td>NOISE</td><td>PWM</td><td>DRIVE</td></tr>
+<tr><th scope="row">FILTER</th><td>CUTOFF</td><td>RESO</td><td>ENV AMT</td><td>Low-, band- or high-pass</td></tr>
+<tr><th scope="row">MORE</th><td>KEYTRACK</td><td>VELOCITY</td><td>SPREAD</td><td>LEGATO</td></tr>
+<tr><th scope="row">OSC 2</th><td>WAVE 2</td><td>FM</td><td>RING</td><td>DRIFT</td></tr>
+<tr><th scope="row">SHAPER</th><td>Type: FOLD / CLIP / RECTIFY / CRUSH</td><td>AMOUNT</td><td>BIAS</td><td>PRE FLT / POST FLT</td></tr>
+<tr><th scope="row">MACRO</th><td>MACRO 1</td><td>MACRO 2</td><td>MACRO 3</td><td>MACRO 4</td></tr>
+</tbody></table>
+<p><strong>ENV</strong> opens ADSR for the amp; then the filter; then MOD ENV. The filter envelope is audible when FILTER → ENV AMT is away from zero. The third envelope has no job until you route it in the matrix.</p>
+
+<h2 id="sound-recipes">Hear what the advanced controls do</h2>
+<ol>
+<li><strong>Subtractive bass.</strong> Pick MONO and a saw or square. Lower CUTOFF, use moderate RESO, and set a positive filter ENV AMT. Shorten filter decay to get a quick edge without keeping the top end bright for the full note. Set a little SUB, then compare at matched level.</li>
+<li><strong>FM bell.</strong> Pick sine for both oscillators. Turn OSC MIX to zero so only OSC 1 is directly audible. Bring up OSC 2 → FM and try INTERVAL +12 (2:1) or +19 (about 3:1). For a bell that softens after the strike, route a short-decay MOD ENV to FM. For a ready-made version to compare, load FM BELL.</li>
+<li><strong>Shaped lead.</strong> Try FOLD on a simple waveform and raise AMOUNT slowly. PRE FLT lets a low-pass filter tame the harmonics afterward; POST FLT puts them back on the filtered sound. BIAS changes the symmetry. CLIP squares peaks, RECT flips the lower half of the wave, and CRUSH reduces resolution and holds samples.</li>
+<li><strong>Slow pad.</strong> Start with a POLY preset, lengthen the amp attack and release a little, and add a small amount of DRIFT. For a vibrato that emerges after the note, route LFO 2 to PITCH at a small amount and increase FADE IN. If chords start losing voices, shorten release before adding more motion.</li>
+</ol>
+<p>FM phase-modulates OSC 1 with OSC 2. RING moves toward multiplying the two waveforms. Both can get bright quickly. WAVE 2, FM and RING apply when OSC 1 is saw through PWM; SYNC and SUB use their own pairs.</p>
+
+<h2 id="modulation">LFOs, the matrix and macros</h2>
+<table>
+<caption>Which modulation page to open</caption>
+<thead><tr><th scope="col">Section</th><th scope="col">What it controls</th><th scope="col">When to use it</th></tr></thead>
+<tbody>
+<tr><th scope="row">LFO page 1</th><td>SHAPE, RATE, DEPTH, DEST.</td><td>One LFO per track. On DRUMS, select a pad and pick one of its parameters as DEST. Sample-and-hold on closed-hat decay is a useful starting point.</td></tr>
+<tr><th scope="row">LFO page 2</th><td>SYNC, RETRIG, FADE IN, PHASE.</td><td>Tempo sync is available from 4 bars to 1/32. RETRIG can run FREE or restart at NOTE or BAR.</td></tr>
+<tr><th scope="row">LFO page 3 on T2–T4</th><td>LFO 2 SHAPE, RATE, FADE IN, RESTART.</td><td>Each note has its own LFO. Choose EACH NOTE or FREE for a rate in Hz, or NOTE SYNC or FREE SYNC to pick a tempo division. See <a href="/guide/modulation/#lfo2">LFO 2</a>.</td></tr>
+<tr><th scope="row">LFO page 4 on T2–T4</th><td>Six MATRIX slots: slot, source, destination, signed amount.</td><td>Route envelopes, velocity, note pitch, random or macros. An amount of zero is no modulation.</td></tr>
+</tbody></table>
+<p>In MATRIX, K1 picks the slot. Set SOURCE, DEST and AMOUNT (−64 to +63). Destinations include PITCH, OSC 2, DETUNE, CUTOFF, RESO, PWM, MIX, SUB, NOISE, DRIVE, FM, RING, SHAPER, BIAS, LEVEL, PAN and LFO 2 RATE. Use two slots from MACRO 1, one to CUTOFF and one to SHAPER, then move EDIT → MACRO's first knob. You can lock or record macro moves and matrix amounts, but not LFO 1 or arp settings. The matrix cannot modulate another slot's amount. <a href="/guide/modulation/">Modulation in depth</a> has every source and destination with its range, how far each moves, and recipes.</p>
+
+<h2 id="chords-and-arp">Chords and arpeggios</h2>
+<p><strong>ARP</strong> page 1 sets the order, timing division, octave span and gate. Page 2 has LATCH plus <strong>K2 CHORD</strong> and <strong>K3 INVERT</strong>. Try MIN on a POLY sound and play one key, then try 1ST inversion before recording. Available chord shapes include MAJ, MIN, dominant 7, MAJ7, MIN7, SUS2, SUS4, DIM, AUG, fifth and octave, plus four-note MIN9, MAJ9, 7#9 and 7SUS4 shapes. Chords record as up to four notes per step. The built-in keys expand to chords; external MIDI notes arrive as played. The arp can play held or sequenced chords, but does not write the resulting arpeggio back into the steps.</p>
+
+<h2 id="preset-banks">Jump between synth banks</h2>
+<p>On T2–T4, hold <strong>SEL</strong> and turn <strong>PRESETS</strong> to jump to a bank. Release SEL and turn PRESETS alone to audition individual sounds. The screen names the chosen bank and its first patch. The order is Original, User Sounds (only if a slot is used), Motor City, After Hours, Machine Funk, Warehouse and Dub / Broken.</p>
+<p>Motor City adds 21 patches, and the four other banks add 21 each. Some new patches recall light <a href="/guide/mixer/#track-color">Color</a> on the selected track. Clean patches bypass it without deleting existing module settings. Original, Motor City and User patches do not change the track’s current Color. Saving a user sound saves the synth patch, not its Color settings.</p>
+
+<h2 id="user-presets">Keep a sound without changing your project template</h2>
+<p>PRESETS retains the 24 original factory sounds and USER 1–16, followed by the five factory expansion banks. For drum presets, see <a href="/guide/beats/#mixed-drum-models">Drums &amp; steps</a>. A star after the preset name means it's been edited. To save, hold <strong>SAVE</strong>, turn <strong>PRESETS</strong> to select a slot, check whether it says EMPTY or REPLACE, and release SAVE. Stop the transport first: while playing it says STOP FIRST. This immediately writes the user sound or entire kit separately from the project. Tap SAVE separately to keep the current project. <a href="/guide/setup/#what-is-saved">Learn how presets and project saves differ</a>.</p>

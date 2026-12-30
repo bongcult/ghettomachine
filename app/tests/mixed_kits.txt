@@ -1,0 +1,59 @@
+# End-to-end panel model selection and project/user-slot persistence.
+expect demode_0 1                 # (the stock 808 / 909: the DrumEngine has its own suites)
+wait 600
+expect kit 0
+expect model0 0
+expect model7 0
+expect kitcustom 0
+key 17 down
+wait 30
+key 17 up
+wait 30
+tap EDIT
+wait 30
+turn SELECT 8
+wait 40
+turn K1 1
+wait 40
+expect model7 1
+expect model0 0
+expect kitcustom 1
+expect hits7 4
+wait 1350
+shot mixed-model.png
+tap SAVE
+wait 300
+expect projfmt 14
+reboot
+wait 600
+expect model7 1
+expect model0 0
+expect kitcustom 1
+expect hits7 4
+# The existing user save gesture snapshots the mixed map and its lane pots.
+press SAVE
+turn PRESET 1
+release SAVE
+wait 300
+expect ukit1 1
+turn PRESET -8
+wait 80
+expect kitcustom 0
+expect model7 0
+turn PRESET 8
+wait 80
+expect dpreset 2
+expect kitcustom 1
+expect model7 1
+expect model0 0
+# Below the user kits, the 808 (the 606 and the 707 were between them until 21 Nov): its own ID, an actual kick.
+turn PRESET -1
+wait 60
+expect dpreset 1
+expect kit 1
+expect model0 1
+expect model7 1
+expect kitcustom 0
+midi 99 24 7F
+wait 40
+expect stem1 >-500

@@ -1,0 +1,41 @@
+# BongTech GhettoMachine: build settings (fm1-base tools/build.py). Four tracks: the drums, then T2..T4 (PLAN.md).
+name = "GHETTOMACHINE"         # the build's file names (lower case): build/ghettomachine.fwsc
+id_prefix = "FM-1_8"           # package identity: dev builds FM-1_800 (three digits, as M-UPGRADE and the Unbricker read it)
+usb_manufacturer = "BongTech"
+usb_product = "GhettoMachine FM-1"   # (at most 31 characters; "FM-1" in it: fm1-base's tools find it by that)
+o2 = ["dsp/drums.c", "dsp/drum909.c", "dsp/drum808.c", "dsp/synth.c", "dsp/color.c", "dsp/fx.c", "dsp/bongfx.c", "dsp/master.c", "dsp/mbus.c", "dsp/uimath.c",
+      "v3/kit.c", "v3/kit_math.c", "v3/shells.c", "v3/metal.c", "v3/perc.c", "v3/drum_bus.c", "v3/macro.c", "v3/presets.c", "v3/trial.c"]   # the engines at -O2, each its own unit
+gen = ["tools/gen_drum_samples.py {gen}/x0x_drum_samples.h",   # host-only 909 reference assets and pot tables
+       "tools/gen_bongsynth_tables.py {gen}/bongsynth_tables.h",    # original BongSynth pitch/filter/sine
+       "tools/gen_bongsynth_waves.py {gen}/bongsynth_waves.h", # original saw banks
+       "tools/gen_bongmaster_tables.py {gen}/bongmaster_tanh_table.h", # original tape sigmoid
+       "tools/gen_logo.py {gen}/logo.h",                        # the boot screen's logo (Sedgwick Ave Display, OFL)
+       "tools/gen_mono.py {gen}/mono_font.h"]                   # the monospace faces (IBM Plex Mono, OFL)
+words = "words.tsv"
+ble = true                     # Bluetooth MIDI on the own stack (MPL-2.0 / GPL-3.0: no JieLi library)
+ble_stack = "own"
+ble_diag = false               # the link layer's diagnostics left out: 2.4 KB of RAM
+bt_audio = true                # Bluetooth audio out (A2DP, SBC) to headphones and speakers: SETUP > BT AUDIO
+bt_audio_mem = "app"           # its 17.7 KB of buffers lent from the undo history while it is on (app.c bta_set)
+bt_audio_sim = true            # the simulator: fm1-base's stand-in ("bta add NAME")
+bt_log = false                 # (0.5, RAM: the radio's log of the audio set-up; on again to debug it)
+ram_code_allow = ["fx_master", "syn_mix_repack", "render_voice?"]   # Master EQ, tape, stereo and meters are called in flash; the QUICK MIXER's synth FX (pfx_mix) while one is held.
+cpu2 = true                    # the second core renders half the synth voices
+cpu2_fallback = true           # one core (8 voices) after a failure of it, instead of a restart
+companion = true              # the project file (plat_file_*); no files of the app's own (the sampler went in 0.5)
+usb_host = true                # explicit SETUP K3; boot always computer/device
+usb_audio_channels = 10        # USB audio in: the master on 1-2, then each track alone (the stems: drums 3-4, T2 5-6, T3 7-8, T4 9-10)
+# the site and firmware.json
+tagline = "a four-track FM-1 groovebox: BongDrums and three BongSynth tracks"
+repo = "https://github.com/bongcult/ghettomachine"
+licence = "GPL-3.0-only"
+credits = "Original BongDrums, BongSynth and BongMaster stages. Built on fm1-base and felucca-bsp (MPL-2.0); X0X by Charles Vestal (GPL-3.0), 9W9 and 8W8 by athousanddetails, and ER-99 by Matthew Cieplak (GPL-3.0) are credited for legacy reference code and shared firmware support where retained; the logo uses Sedgwick Ave Display (SIL OFL 1.1)."
+author = ""
+description = "An original synthesized drum track with 808/909-inspired recipes, per-pad editing and per-pattern mutes, plus three mono/poly BongSynth tracks."
+tags = ["drum-machine", "groovebox"]
+install = ""
+site = "https://ghettomachine.bongcult.com"
+title = "BongTech GhettoMachine"
+screenshot = ""
+ble_central = 3                # the FM-1 connects out to a Bluetooth MIDI keyboard or controller (no pairing: smaller)
+headphones = true              # the headphone jack's switch read (plat_headphones)

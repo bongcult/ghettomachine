@@ -1,0 +1,81 @@
+<p class="gm-guide-lead">Most controls work the same in the browser and on the FM-1. Sound output, storage, WAV transfers and firmware updates do not. Check which version you're using before you reset, move or save anything important.</p>
+
+<h2 id="browser-controls">Browser controls that replace physical gestures</h2>
+<p><a href="/emu/">Open the browser groovebox</a>, choose <strong>Switch on</strong>, then press the on-screen <strong>PLAY / STOP</strong> button. Switching on starts audio processing; it is not the transport. The front panel needs focus for its single-key shortcuts.</p>
+<table>
+<caption>Mouse, keyboard and touch controls</caption>
+<thead><tr><th scope="col">Hardware gesture</th><th scope="col">Browser equivalent</th></tr></thead>
+<tbody>
+<tr><th scope="row">Turn a knob</th><td>Drag vertically or wheel over it. With the knob focused, use arrow keys for fine changes and Page Up/Down for larger jumps. Focused MASTER can use Home/End for minimum/maximum; this is not the panel HOME button.</td></tr>
+<tr><th scope="row">Tap a key or button</th><td>Click or tap. Tab moves focus through knobs and keys; holding Space or Enter acts like holding a focused key.</td></tr>
+<tr><th scope="row">Hold one control while using another</th><td>Shift-click or right-click to latch it with a mouse, or Shift+Enter when focused. Use the second control, then click or toggle the first to release the latch. Keep a genuine long press for momentary effects if you only want a quick hit.</td></tr>
+<tr><th scope="row">White keys 1–16</th><td>Q W E R T Y U I, then A S D F G H J K. These are physical keyboard positions, so printed labels can differ on non-QWERTY layouts.</td></tr>
+<tr><th scope="row">Black keys 1–11</th><td>1 2 3 4 5 6 7 8 9 0 and minus.</td></tr>
+<tr><th scope="row">Transport and octave</th><td>P = PLAY; O = REC; Escape = panel HOME; Z / X = OCT− / OCT+. Arrow Up/Down can turn SELECT while the panel has focus, unless focused on a knob that handles arrows itself. Disable single-key bindings with the Keyboard shortcuts checkbox.</td></tr>
+<tr><th scope="row">Read the display without relying on the LCD</th><td>Open Screen Reader below the panel. Use System screen reader, Built-in voice, or Off, plus Read whole screen and Repeat last. If the built-in voice won't start, try System screen reader.</td></tr>
+</tbody></table>
+
+<p>If SAVE shows <strong>PROJECT TOO LARGE</strong>, the previous save is untouched and the edits are still in memory. Shorten or clear some long, heavily programmed parts and save again. The existing project slots and sample-bank space have not changed.</p>
+<h2 id="shortcuts">Context shortcuts worth memorizing</h2>
+<table>
+<caption>FM-1 shortcuts and their context</caption>
+<thead><tr><th scope="col">Shortcut</th><th scope="col">Where</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">SEL + black 1–4</th><td>Track selection.</td><td>DRUMS, T2, T3, T4.</td></tr>
+<tr><th scope="row">SEL + GLO</th><td>Any track page.</td><td>Jump to master bus CHAIN.</td></tr>
+<tr><th scope="row">EDIT + OCT− / OCT+</th><td>Editing.</td><td>Undo / redo. Format 14: five levels, or one while Bluetooth audio is active on hardware. Format 12: six.</td></tr>
+<tr><th scope="row">SAVE + white pattern key</th><td>Choose a destination pattern while holding SAVE.</td><td>Copy to that slot; check the destination before overwriting it.</td></tr>
+<tr><th scope="row">SAVE + PRESETS</th><td>Choose the user slot while holding SAVE.</td><td>Release SAVE to write a synth sound. Reusable custom drum kits are not yet saved this way.</td></tr>
+<tr><th scope="row">SAVE + OCT−</th><td>Select the relevant track and clip first.</td><td>Restore the selected track's saved sound. This isn't an undo of all pattern edits.</td></tr>
+<tr><th scope="row">REC + GLO</th><td>Any page, playing or stopped.</td><td>Erase the selected track's part in the pattern it plays, to record it again. Recording stays armed; undo with EDIT + OCT−.</td></tr>
+<tr><th scope="row">REC + OCT− / OCT+</th><td>Held REC settings.</td><td>Quantize existing steps / extend instrument gates to the next note.</td></tr>
+<tr><th scope="row">SEQ + OCT+ / OCT−</th><td>STEPS.</td><td>Repeat or halve the selected track’s sequence. This is not a copy of all four tracks.</td></tr>
+<tr><th scope="row">SEQ + white key</th><td>DRUMS STEPS.</td><td>Toggle that step's drum accent.</td></tr>
+<tr><th scope="row">Hold step + SELECT</th><td>STEPS.</td><td>Set chance. Holding the step on an instrument edit page lets SELECT page through the locked parameter pages instead.</td></tr>
+<tr><th scope="row">OCT− / OCT+</th><td>ACID.</td><td>MUTATE a few steps / NEW line from a random seed.</td></tr>
+</tbody></table>
+<p>For row/clip gestures, nudge and momentary effects see <a href="/guide/performance/#scene-grid">Playing live</a>. For the full knob map see <a href="/guide/#panel-controls">Panel controls</a>.</p>
+
+<h2 id="midi-and-sounds">MIDI clock, external playing and sounds per pattern</h2>
+<p>Hold <strong>GLO</strong> and press <strong>HOME</strong> (either key first) to open SETUP.</p>
+<ul>
+<li><strong>K1 MIDI CLOCK:</strong> OFF uses the internal clock without clock routing. SEND outputs 24 clocks per beat plus transport start/stop over USB-MIDI. FOLLOW uses the external tempo and start/stop, and begins on the first clock after Start. Only one unit should be clock master. FOLLOW is not sample-accurate; allow a few milliseconds and check alignment by ear.</li>
+<li><strong>SELECT → CPU:</strong> On the hardware, compare DRUMS, SYNTH, DRUM BUS, VERB+DLY CORE2, MASTER CORE2 and OTHER while the pattern plays. The bars show typical load; the peak markers show recent worst blocks. LATE counts missed audio deadlines. To diagnose a busy pattern, watch which stage spikes during the same passage and see if LATE climbs. Try fewer synth voices or shorter releases before changing the whole mix. Browser timings don't predict FM-1 load.</li>
+<li><strong>K2 SOUNDS:</strong> SHARED uses one sound per track across patterns. OWN stores the kit and the three instrument sounds per pattern. A pattern without its own sound initially adopts the one now playing. This is independent of MIX PER PATTERN.</li>
+<li><strong>K4 MIX:</strong> SHARED uses the same mix across patterns. OWN stores level, pan and sends with each track's clip, and shared effects and master controls with the pattern. New patterns start from the mix already in use.</li>
+<li><strong>Note channels:</strong> channel 10 plays/receives the drum pads by General MIDI assignments, channels 2–4 address instrument tracks, and incoming channel 1 plays the selected track. Local keys transmit on the instrument track's channel or drum channel 10. Chord mode does not expand incoming MIDI notes.</li>
+<li><strong>Pattern launch:</strong> Channel 16 Program Change 0–15 selects patterns 1–16, at the next bar while playing or immediately when stopped. See <a href="/guide/performance/#midi-patterns">MIDI pattern launch</a>.</li>
+<li><strong>Browser MIDI:</strong> choose MIDI ports if the browser exposes Web MIDI; permit access if you want this feature, then choose the input and output explicitly. Sound does not require MIDI permission. If a port loops back into itself, clear the unused out port.</li>
+</ul>
+
+<h2 id="what-is-saved">What stays saved and where it goes</h2>
+<table>
+<caption>Projects and user sounds are separate</caption>
+<thead><tr><th scope="col">Data</th><th scope="col">When it is kept</th><th scope="col">Where it stays</th></tr></thead>
+<tbody>
+<tr><th scope="row">Project</th><td>Tap SAVE. If playing, the project write waits for Stop.</td><td>On the device, patterns, song, sounds, mixer, FX, master, modulation and SETUP use a two-copy project store to survive a write interruption. In this browser preview, project SAVE is session-only: a reload starts a new session.</td></tr>
+<tr><th scope="row">User synth presets</th><td>Immediately on releasing SAVE after choosing a user location, while stopped. While playing, the screen says STOP FIRST.</td><td>Separate preset store. Tap SAVE as well to keep the edits in the current project.</td></tr>
+</tbody></table>
+<p>Browser preferences and supported saved objects are local to the site and browser profile. The project itself does not survive a page reload. Use the FM-1 for projects you need to keep. The browser's <strong>Factory reset</strong> requires a second press and forgets its saved groovebox data. It is not an audio fix and cannot restore data once cleared. <strong>Copy session</strong> is for troubleshooting, not backup.</p>
+<p><strong>Project compatibility:</strong> The browser instrument runs the format 14 build. The matching firmware source reads project formats 4, 5, and 7–14, and saves format 14. It does not read formats 1–3 or the private format 6. Back up important projects before updating; older builds that do not support format 14 cannot open a new save. If an existing project opens blank or shows the default pattern, don’t save over it. Check the project’s format and keep the original backup.</p>
+
+<h2 id="hardware-install">FM-1 hardware installation and recovery</h2>
+<p><strong>Separate FM-1 hardware preview:</strong> Historical build 61E9523C (not included in this source snapshot) for the shorter, quieter snares. This is a USB-MIDI update for compatible existing firmware, not a first-install or recovery image. Back up your projects before installing.</p>
+<p>This page documents the hardware workflow, not an install offer for the current preview. This update is for the browser groovebox only. It does not flash an FM-1 or provide a firmware download. GhettoMachine is replacement firmware for the M-VAVE FM-1. Save before updating, because the install restarts the device. Once an fm1-base or Felucca-based firmware is present, the fm1-base USB-MIDI installer can send the built GhettoMachine <code>.fwsc</code> package. It writes changed 4 KiB firmware sectors, not the boot code. The project store is separate from those writes.</p>
+<p><strong>Hardware check:</strong> The matching firmware build, <code>6DD39B3E</code>, was checked on one physical FM-1. It booted at 11% idle CPU with no late blocks or watchdog crash in that check. No project was saved. This was an install and idle health check, not a full live-set benchmark or a public download.</p>
+<p>Stock M-VAVE firmware needs a different first-install path: the documented build initially used an ESP32-S3 adapter with a backup and dry run before writing. The same hardware recovery path was used for stock firmware. Don't treat a stock FM-1 or a cut-off install as an ordinary USB update. Check the exact firmware and board before proceeding; see <a href="/technical/">the technical overview</a> and <a href="https://github.com/charlesvestal/fm1-base">fm1-base documentation</a>.</p>
+
+<h2 id="troubleshooting">Troubleshoot the symptom in front of you</h2>
+<table>
+<caption>Fast checks before resetting anything</caption>
+<thead><tr><th scope="col">Symptom</th><th scope="col">Try this first</th></tr></thead>
+<tbody>
+<tr><th scope="row">Browser: buttons move, no sound</th><td>Choose Switch on, then PLAY. Unmute the webpage and the tab/device; turn up MASTER a little. A visible counter and moving LCD meters indicate the engine is running even if output is muted. Try the standalone emulator page rather than an embedded view.</td></tr>
+<tr><th scope="row">Browser: keyboard doesn't control the device</th><td>Focus a panel control, and check Keyboard shortcuts. Browser text fields and other focused elements don't send the panel's letter shortcuts. On a phone, rotate sideways for a larger control panel.</td></tr>
+<tr><th scope="row">A step disappeared while trying to adjust it</th><td>On STEPS, releasing a lit step without operating an adjustment clears it. Undo with EDIT + OCT−. Keep the step held or latched while turning the knob.</td></tr>
+<tr><th scope="row">A track appears to play or edit the wrong pattern</th><td>Check the HOME row and its queued clip, not just the top pattern number. Choose BAR, BEAT or NOW on SONG as needed. Check whether SONG or a follow action is marking the next change.</td></tr>
+<tr><th scope="row">Notes drop from poly chords</th><td>Check for MONO mode, then POLY voice count and total voices on HOME. Shorten release or reduce overlapping notes/unison; the instrument tracks share a 16-voice pool, and the hardware can drop voices under load instead of breaking up.</td></tr>
+<tr><th scope="row">No delay while holding an effect</th><td>Stutter and Tape Stop borrow delay memory. Release the effect before changing send settings.</td></tr>
+<tr><th scope="row">MIDI clock doesn't start or notes double</th><td>Check SEND versus FOLLOW and the selected ports. The FM-1 FOLLOW starts on the first clock after Start; transmission is over USB. Remove MIDI loops and make sure the receiving track's channel matches.</td></tr>
+<tr><th scope="row">Edits vanish after refresh or power cycle</th><td>Browser project SAVE does not survive a reload. On the FM-1, press SAVE and stop the transport so a queued write can finish.</td></tr>
+</tbody></table>

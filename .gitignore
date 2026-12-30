@@ -1,0 +1,16 @@
+# builds and tools made on the machine
+app/build/
+.emsdk/
+.venv/
+__pycache__/
+*.pyc
+firmware.json
+midi_out.txt
+.DS_Store
+# upstream checkouts used only as references (the app carries what it uses from them)
+third_party/fm1-x0x/
+third_party/Felucca-Engines/
+# the developer's own backups
+app/attic/
+
+# (site/public is kept: it is the site Cloudflare serves, built by site/publish.sh)
